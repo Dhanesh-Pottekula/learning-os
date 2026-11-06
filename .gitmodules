@@ -1,0 +1,22 @@
+[submodule "books"]
+	path = books
+	url = https://github.com/Dhanesh-Pottekula/library.git
+[submodule "Notes"]
+	path = Notes
+	url = https://github.com/Dhanesh-Pottekula/Notes.git
+[submodule "projects/dhanesh-portfolio"]
+	path = projects/dhanesh-portfolio
+	url = https://github.com/Dhanesh-Pottekula/portfolio.git
+	branch = main
+[submodule "projects/valetains_day"]
+	path = projects/valetains_day
+	url = https://github.com/Dhanesh-Pottekula/valatains_day.git
+[submodule "projects/github-profile"]
+	path = projects/github-profile
+	url = https://github.com/Dhanesh-Pottekula/github-profile.git
+[submodule "projects/trading experiments"]
+	path = projects/trading experiments
+	url = https://github.com/Dhanesh-Pottekula/trading-experiments.git
+[submodule "projects/trading-equation-backtests"]
+	path = projects/trading-equation-backtests
+	url = https://github.com/Dhanesh-Pottekula/trading-equation-backtests.git

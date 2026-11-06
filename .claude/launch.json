@@ -1,0 +1,104 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "harbor-spike",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5179",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/dhanesh-portfolio-3d-spike"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "portfolio-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/dhanesh/Desktop/dhanesh-portfolio",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "profile-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/GFV/projects/github-profile"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "ddia-pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8771",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/GFV/Notes/system_design/ddia"
+      ],
+      "port": 8771
+    },
+    {
+      "name": "llm-pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8772",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/GFV/Notes/llm"
+      ],
+      "port": 8772
+    },
+    {
+      "name": "system-design-pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8773",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/GFV/Notes/system_design"
+      ],
+      "port": 8773
+    },
+    {
+      "name": "trading-pages",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8774",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/dhanesh/Desktop/GFV/Notes/trading"
+      ],
+      "port": 8774
+    }
+  ]
+}

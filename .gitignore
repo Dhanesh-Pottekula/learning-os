@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.git.broken-stub/
+tools/bin/
+tools/gemini_relay.log
+.claude/settings.local.json

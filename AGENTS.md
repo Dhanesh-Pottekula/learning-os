@@ -1,0 +1,83 @@
+# learning-os — Dhanesh's learning workspace
+
+Books to study → study pages and notes → projects that put it into practice. This folder is the
+**workspace repo** `learning-os`. It holds the instructions (this file, `docs/`, `.claude/agents/`) and the
+shared tools. The content lives in separate repos that are referenced here as **git submodules**.
+Start here, then open the `AGENTS.md` of the folder the question is about.
+
+## Layout
+
+```
+GFV/                                   repo: learning-os (private)
+├── AGENTS.md                          ← you are here (map + ground rules)
+├── CLAUDE.md                          one line: loads this file in Claude Code
+├── docs/                              how things are made, step by step
+│   ├── PIPELINE.md                      PDF chapter → finished, illustrated, checked, committed study page
+│   ├── PAGE_SPEC.md                     what every chapter page must contain (points to the per-group BRIEF.md)
+│   └── ILLUSTRATIONS.md                 picture prompts (scenes*.json), Gemini vs SVG, insertion
+├── .claude/
+│   ├── launch.json                      preview servers for the browser pane (8772 llm, 8773 system design, 8774 trading)
+│   └── agents/                          helper job descriptions ("subagents"), one per job:
+│       ├── page-builder.md                write one chapter's study page from the PDF
+│       ├── scene-writer.md                write picture prompts for "Picture it" boxes
+│       ├── svg-illustrator.md             draw prompts as SVG pictures
+│       └── page-checker.md                check pages (checker, contrast, phone width, light/dark)
+├── tools/                             workspace tools → tools/AGENTS.md
+│                                        pdftool (read PDFs), Gemini relay, contact sheet, SVG style guide
+├── books/      → submodule  library   (PRIVATE)  PDFs + catalogs → books/AGENTS.md
+├── Notes/      → submodule  Notes     (public)   study pages + personal notes → Notes/AGENTS.md
+└── projects/                          one repo per project → projects/AGENTS.md
+    ├── dhanesh-portfolio/          → portfolio                  (public, pinned on profile)
+    ├── valetains_day/              → valatains_day              (private)
+    ├── github-profile/             → github-profile             (private)
+    ├── trading experiments/        → trading-experiments        (private; nests tradingview-mcp from upstream)
+    └── trading-equation-backtests/ → trading-equation-backtests (private; code only)
+```
+
+Clone everything: `git clone --recursive https://github.com/Dhanesh-Pottekula/learning-os.git GFV`.
+Private submodules only clone for an account with access. On this Mac, a global git setting routes
+`https://github.com/Dhanesh-Pottekula/…` through the personal SSH key (`github-personal` alias).
+
+## Where to look
+
+| If the question is about…                                   | Go to |
+|-------------------------------------------------------------|-------|
+| "Which book covers X?" / "What does book Y say about X?"    | `books/AGENTS.md` → category `AGENTS.md` → chapter page |
+| Read a chapter without the book (LLM, system design, trading) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/` |
+| How to build a new study page / add pictures                | `docs/PIPELINE.md`, then `docs/PAGE_SPEC.md`, `docs/ILLUSTRATIONS.md` |
+| Which helper agent does what                                | `.claude/agents/*.md` |
+| Docker, Linux, GCP VMs, JavaScript, Solidity notes          | `Notes/AGENTS.md` |
+| Trading formulas (Kelly, Sharpe, Black–Scholes, GARCH, OU…) | `Notes/trading/trading_equations.md` |
+| The 6-month backend roadmap / what to study next            | `Notes/syllabus.html` |
+| Building or running something                               | `projects/AGENTS.md` |
+| Strategy backtests, Pine scripts, TradingView MCP           | `projects/trading experiments/AGENTS.md` |
+| PDF reading, picture generation tools                       | `tools/AGENTS.md` |
+
+## How to read the books (important)
+
+The Read tool **cannot render PDFs on this Mac** (no poppler). Use the bundled PDFKit tool:
+
+```bash
+tools/bin/pdftool outline "<pdf>"            # chapters with pdf page numbers
+tools/bin/pdftool text "<pdf>" 120 125       # text of pdf pages 120–125
+tools/bin/pdftool find "<pdf>" "B-tree"      # pages mentioning a term
+tools/bin/pdftool ocr "<pdf>" 232 240        # OCR text of scanned books (e.g. Murphy)
+tools/bin/pdftool render "<pdf>" 8 9 <dir>   # PNGs of pages (to see charts), then Read the PNGs
+```
+
+If `tools/bin/pdftool` is missing (it is git-ignored), build it: `swiftc -O tools/pdftool.swift -o tools/bin/pdftool`.
+All page numbers in these files are **PDF page indexes** ("pdf p.N"), not printed page numbers, unless marked "printed".
+
+## Ground rules for agents
+
+- **Never modify, rename, or move files in `books/`** unless asked — they are source material.
+- New code goes in its **own subfolder under `projects/`** with its own `AGENTS.md` and its own git repo
+  (template in `projects/AGENTS.md`). Never write project code into `Notes/` or `books/`.
+- When you add a book, note, page or project, **update the matching `AGENTS.md` index** in the same change.
+- **Git — four kinds of repo, commit in the right one:**
+  - a page or note → commit inside `Notes/`; a PDF → inside `books/`; project code → inside that project;
+  - docs, agents, tools, AGENTS.md at this level → commit here in `learning-os`;
+  - after committing in a submodule, commit here too (`git add Notes` etc.) so the workspace points at the new commit;
+  - push children first, `learning-os` last. Commit or push only when the user asks.
+- `Notes/` is **public**: never put credentials, personal finance, or career material there unless asked.
+- When answering from a book, cite it as *Book title, chapter, pdf p.N* so the user can jump there.
