@@ -13,16 +13,17 @@ inside one "Picture it" box — drawn by Gemini (`<name>.webp`) or by hand as SV
 - Write your new scenes to the file you are told (default `<book>/illus/scenes.json` for a new book).
 - Do NOT edit any `.html`. Keep helper scripts in your own scratch folder.
 
-## Which boxes get a picture — no fixed number
+## Which boxes get a picture — every "Picture it" box
 Boxes look like `<div class="box picture"…><b>Picture it…</b><p>analogy…</p></div>`.
-Illustrate **every box where a picture genuinely helps**, as many as the chapter needs. Draw it when the
-analogy is a concrete scene: people, objects, a place, a before/after, a comparison, a process.
-Skip a box when it is:
-- really a description of a chart or of the page's live widget (the page already shows that chart),
-- a worked number example, formula, or definition,
-- a repeat of an analogy already illustrated earlier in the same book,
-- about a real, named person or a brand that can't be made generic,
-- "Worked example" boxes that only share the CSS class.
+**The user wants a picture in every "Picture it" box** (user, 2026-11-06: "10 per chapter, I don't care";
+no fixed number). So:
+- Concrete analogy (people, objects, a place, before/after, comparison, process) → draw that scene.
+- Abstract or numeric analogy → draw the closest concrete version of it (a person doing the thing, a
+  labelled before/after, a simple physical metaphor), still faithful to the box.
+- The box describes the page's chart/widget → draw the everyday idea behind it, not the chart.
+- Same analogy as an earlier box → draw it from a fresh angle (a different moment or detail of the scene).
+- Real named person or brand → make it generic (a famous investor, a food-delivery app).
+- Only skip boxes whose title is not "Picture it" (e.g. "Worked example" boxes that share the CSS class).
 Read pages with python (strip tags); they are large.
 
 ## Each scene object
