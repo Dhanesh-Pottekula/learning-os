@@ -17,6 +17,7 @@ GFV/                                   repo: learning-os (private)
 │   └── ILLUSTRATIONS.md                 picture prompts (scenes*.json), Gemini vs SVG, insertion
 ├── .claude/
 │   ├── launch.json                      preview servers for the browser pane (8772 llm, 8773 system design, 8774 trading)
+│   ├── skills/aira-pictures/SKILL.md    make a book's pictures through Dhanesh's AIRA account (tools/aira_images)
 │   └── agents/                          helper job descriptions ("subagents"), one per job:
 │       ├── page-builder.md                write one chapter's study page from the PDF
 │       ├── scene-writer.md                write picture prompts for "Picture it" boxes

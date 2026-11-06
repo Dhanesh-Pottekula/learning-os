@@ -87,6 +87,19 @@
       "port": 8773
     },
     {
+      "name": "aira-api",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "--directory",
+        "/Users/dhanesh/Desktop/airaai/aira_temp/aira-api",
+        "run",
+        "-m",
+        "scripts.cli",
+        "app"
+      ],
+      "port": 8000
+    },
+    {
       "name": "trading-pages",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
