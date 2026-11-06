@@ -87,6 +87,15 @@
       "port": 8773
     },
     {
+      "name": "notes-server",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/Users/dhanesh/Desktop/GFV/Notes/serve_notes.py",
+        "8780"
+      ],
+      "port": 8780
+    },
+    {
       "name": "aira-api",
       "runtimeExecutable": "uv",
       "runtimeArgs": [

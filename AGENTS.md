@@ -16,7 +16,7 @@ GFV/                                   repo: learning-os (private)
 │   ├── PAGE_SPEC.md                     what every chapter page must contain (points to the per-group BRIEF.md)
 │   └── ILLUSTRATIONS.md                 picture prompts (scenes*.json), Gemini vs SVG, insertion
 ├── .claude/
-│   ├── launch.json                      preview servers for the browser pane (8772 llm, 8773 system design, 8774 trading)
+│   ├── launch.json                      preview servers for the browser pane (8780 notes-server: all of Notes + saving notes; 8772 llm, 8773 system design, 8774 trading)
 │   ├── skills/aira-pictures/SKILL.md    make a book's pictures through Dhanesh's AIRA account (tools/aira_images)
 │   └── agents/                          helper job descriptions ("subagents"), one per job:
 │       ├── page-builder.md                write one chapter's study page from the PDF
@@ -44,7 +44,7 @@ Private submodules only clone for an account with access. On this Mac, a global 
 | If the question is about…                                   | Go to |
 |-------------------------------------------------------------|-------|
 | "Which book covers X?" / "What does book Y say about X?"    | `books/AGENTS.md` → category `AGENTS.md` → chapter page |
-| Read a chapter without the book (LLM, system design, trading) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/` |
+| Read a chapter without the book (LLM, system design, trading) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/` — open through `python3 Notes/serve_notes.py` to keep highlights/notes |
 | How to build a new study page / add pictures                | `docs/PIPELINE.md`, then `docs/PAGE_SPEC.md`, `docs/ILLUSTRATIONS.md` |
 | Which helper agent does what                                | `.claude/agents/*.md` |
 | Docker, Linux, GCP VMs, JavaScript, Solidity notes          | `Notes/AGENTS.md` |
