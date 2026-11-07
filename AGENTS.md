@@ -50,6 +50,7 @@ Private submodules only clone for an account with access. On this Mac, a global 
 | Docker, Linux, GCP VMs, JavaScript, Solidity notes          | `Notes/AGENTS.md` |
 | Trading formulas (Kelly, Sharpe, Black–Scholes, GARCH, OU…) | `Notes/trading/trading_equations.md` |
 | The 6-month backend roadmap / what to study next            | `Notes/syllabus.html` |
+| Interview questions for any topic, project or AiRA feature  | `Notes/career/interview-questions/` (`all.html` = everything on one page) |
 | Building or running something                               | `projects/AGENTS.md` |
 | Strategy backtests, Pine scripts, TradingView MCP           | `projects/trading experiments/AGENTS.md` |
 | PDF reading, picture generation tools                       | `tools/AGENTS.md` |
