@@ -14,6 +14,7 @@ Who does each step: you, a helper agent from `.claude/agents/`, or a script.
  8 light/dark switch              python3 Notes/llm/theme_toggle.py Notes/<group>
  8b highlights + notes            python3 Notes/llm/annotate_inject.py Notes/<group>
  9 index page (LLM books)         python3 Notes/llm/build_index.py
+ 9b home page (every book)        python3 Notes/build_home.py  (new book → add it to SECTIONS first)
 10 check                          agent: page-checker  (runs Notes/llm/check_page.py + browser checks)
 11 commit                         inside Notes/, then `git add Notes` + commit in learning-os
 ```
@@ -42,6 +43,8 @@ All three steps can be re-run safely.
 `theme_toggle.py` adds the ☀/☾ button (light/dark, remembered across pages) between
 `<!-- theme:start -->`/`<!-- theme:end -->` markers; canvases redraw on the `themechange` event.
 `build_index.py` rebuilds `Notes/llm/index.html` and the LLM book indexes (and adds the switch to them).
+`build_home.py` rebuilds `Notes/index.html`, the home page that links every page; new chapters of a listed book
+appear on their own, a new book needs one line in its `SECTIONS` (until then it shows under "Other pages").
 
 `annotate_inject.py` adds one `<script src=".../assets/annotate/annotate.js">` tag (between `<!-- annotate:start -->`/
 `<!-- annotate:end -->`) so the page gets a highlighter dock (5 colours, pin a note anywhere, eraser, show/hide) and

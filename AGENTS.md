@@ -44,13 +44,14 @@ Private submodules only clone for an account with access. On this Mac, a global 
 | If the question is about…                                   | Go to |
 |-------------------------------------------------------------|-------|
 | "Which book covers X?" / "What does book Y say about X?"    | `books/AGENTS.md` → category `AGENTS.md` → chapter page |
+| "Where is the page about X?" / everything to read, in one place | `Notes/index.html` (home page, search box; open via `python3 Notes/serve_notes.py` → http://127.0.0.1:8780/); rebuild with `python3 Notes/build_home.py` after adding pages |
 | Read a chapter without the book (LLM, system design, trading) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/` — open through `python3 Notes/serve_notes.py` to keep highlights/notes |
 | How to build a new study page / add pictures                | `docs/PIPELINE.md`, then `docs/PAGE_SPEC.md`, `docs/ILLUSTRATIONS.md` |
 | Which helper agent does what                                | `.claude/agents/*.md` |
 | Docker, Linux, GCP VMs, JavaScript, Solidity notes          | `Notes/AGENTS.md` |
 | Trading formulas (Kelly, Sharpe, Black–Scholes, GARCH, OU…) | `Notes/trading/trading_equations.md` |
 | The 6-month backend roadmap / what to study next            | `Notes/syllabus.html` |
-| Interview questions for any topic, project or AiRA feature  | `Notes/career/interview-questions/` (`all.html` = everything on one page) |
+| Interview prep: topics + questions for any topic or project  | `Notes/career/interview-topics/index.html` (pages to read); sources and the rest of career/ → `Notes/career/AGENTS.md` |
 | Building or running something                               | `projects/AGENTS.md` |
 | Strategy backtests, Pine scripts, TradingView MCP           | `projects/trading experiments/AGENTS.md` |
 | PDF reading, picture generation tools                       | `tools/AGENTS.md` |
