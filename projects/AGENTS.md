@@ -29,7 +29,7 @@ This is where learning turns into code. Every project or experiment that impleme
 - ML / DL / LLM / data experiments → Python 3, `uv` or `venv`, PyTorch / scikit-learn, Jupyter for exploration.
 - Backend / systems → TypeScript on Node (matches `../Notes/syllabus.html`), tests with Vitest/Jest.
 - Trading analysis → Python (pandas); TradingView Pine Script when it's an indicator.
-- Web3 → Solidity + Foundry (see `../Notes/web3/solidity/foundry_commands.md`).
+- Web3 → Solidity + Foundry.
 
 ## Project index
 

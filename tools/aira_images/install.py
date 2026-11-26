@@ -30,5 +30,5 @@ for path in sorted(glob.glob(os.path.join(out, "*.webp"))):
     copied += 1
 print(f"copied {copied} images into {book}/illus")
 
-insert = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Notes", "llm", "illus_insert.py")
+insert = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Notes", "tools", "illus_insert.py")
 subprocess.run([sys.executable, insert, book], check=True)

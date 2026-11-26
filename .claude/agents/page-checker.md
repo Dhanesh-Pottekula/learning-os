@@ -7,11 +7,11 @@ tools: Read, Bash, Glob, Grep
 You verify pages; you report problems with file + exact cause. Do not edit pages unless the task says so.
 
 ## Static checks (every page in scope)
-- `python3 Notes/llm/check_page.py <book dir> <page> <chapter no.>` → 0 problems
+- `python3 Notes/tools/check_page.py <book dir> <page> <chapter no.>` → 0 problems
   (every book figure used exactly once, every `<img src>` exists, no external scripts, inline JS parses).
 - `tail -c 20 <page>` ends with `</html>`.
 - Illustrations: every scene in `<book>/illus/scenes*.json` that has a `.webp`/`.svg` appears once in its page
-  (`<!-- illus -->` markers); `python3 Notes/llm/illus_insert.py <book dir>` run twice leaves files unchanged.
+  (`<!-- illus -->` markers); `python3 Notes/tools/illus_insert.py <book dir>` run twice leaves files unchanged.
 - Theme: the page contains `<!-- theme:start -->` blocks and a `#themeBtn`.
 
 ## Browser checks (built-in browser pane; servers in `.claude/launch.json`)

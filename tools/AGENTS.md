@@ -37,7 +37,7 @@ python3 tools/gemini_relay.py Notes/system_design/ddia Notes/llm/ai_engineering 
 2. Open `http://127.0.0.1:8799/go` in that tab, then repeat the TICK one-liner from the top of
    `gemini_relay_page.js` every ~10 s. It throws when the relay says STOPPED (failure / usage limit) or DONE.
 3. `/status` = counts per book; `/resume` clears a stop. Log: `tools/gemini_relay.log`.
-4. Put images into pages: `python3 Notes/llm/illus_insert.py <book_dir>` (idempotent, skips missing images).
+4. Put images into pages: `python3 Notes/tools/illus_insert.py <book_dir>` (idempotent, skips missing images).
 
 Style A (flat vector, teal/amber/plum on off-white) is appended to every scene by the relay.
 Never rotate accounts/incognito to dodge Gemini limits: stop, report, resume after the reset.
@@ -72,8 +72,9 @@ lives 10 minutes. Never reload the AIRA tab during a run.
 
 ## Page scripts (they live in Notes, not here)
 
-`theme_toggle.py`, `check_page.py`, `build_index.py` and `illus_insert.py` are in `Notes/llm/` so the Notes
-repo can rebuild its own pages; they work for every book group. See `docs/PIPELINE.md`.
+`theme_toggle.py`, `annotate_inject.py`, `check_page.py`, `illus_insert.py`, `illus_status.py`, `build_llm_index.py` and
+`build_home.py` are in `Notes/tools/` so the Notes repo can rebuild its own pages; they work for every book group
+(pass the book folder as an argument). See `docs/PIPELINE.md`.
 
 ## Git
 

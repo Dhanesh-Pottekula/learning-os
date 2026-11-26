@@ -7,7 +7,7 @@ Usage: python3 tools/aira_images/make_jobs.py <book_dir> <jobs.json> [--replace-
 """
 import glob, json, os, sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Notes", "llm"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Notes", "tools"))
 from illus_status import status
 
 book, out = sys.argv[1], sys.argv[2]

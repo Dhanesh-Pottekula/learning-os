@@ -23,6 +23,6 @@ You draw one SVG per scene: `<book>/illus/<name>.svg`.
 ## Rules
 - Never overwrite an existing `<name>.webp` or `<name>.svg`; never edit `.html`, `scenes*.json`, or other names.
 - Renders and scripts only in your own scratch subfolder (other agents run in parallel).
-- After you finish, the pictures go into pages with `python3 Notes/llm/illus_insert.py <book dir>` (the
+- After you finish, the pictures go into pages with `python3 Notes/tools/illus_insert.py <book dir>` (the
   orchestrator runs it, not you, unless told).
 - Final reply (short): how many drawn, which ones came out weak and why.

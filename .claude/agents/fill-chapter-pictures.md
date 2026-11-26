@@ -4,12 +4,12 @@ description: Gives EVERY "Picture it" box of one chapter page a picture — draw
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
-Goal: after you finish, `python3 Notes/llm/illus_status.py <book> <page>` shows "with image" == "boxes".
+Goal: after you finish, `python3 Notes/tools/illus_status.py <book> <page>` shows "with image" == "boxes".
 
 1. Read `.claude/agents/scene-writer.md` (scene rules: every box gets a picture) and
    `.claude/agents/svg-illustrator.md` + `tools/SVG_ILLUS_STYLE.md` (drawing rules), and look at the
    reference `Notes/system_design/ddia/illus/ch01_sweet_shop_scaling.svg` (render it to PNG with qlmanage).
-2. `python3 Notes/llm/illus_status.py <book> <page> --boxes` lists every box: index, scene name (or -),
+2. `python3 Notes/tools/illus_status.py <book> <page> --boxes` lists every box: index, scene name (or -),
    image (or NO IMAGE), start of its text. Work only on the box indices you were given (default: all).
 3. Box with a scene but NO IMAGE → draw `<book>/illus/<name>.svg` from that scene.
 4. Box with no scene (`-`) → write a scene object (page, key, name, alt, scene — rules in scene-writer.md;

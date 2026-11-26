@@ -44,12 +44,15 @@ Private submodules only clone for an account with access. On this Mac, a global 
 | If the question is about…                                   | Go to |
 |-------------------------------------------------------------|-------|
 | "Which book covers X?" / "What does book Y say about X?"    | `books/AGENTS.md` → category `AGENTS.md` → chapter page |
-| "Where is the page about X?" / everything to read, in one place | `Notes/index.html` (home page, search box; open via `python3 Notes/serve_notes.py` → http://127.0.0.1:8780/); rebuild with `python3 Notes/build_home.py` after adding pages |
-| Read a chapter without the book (LLM, system design, trading) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/` — open through `python3 Notes/serve_notes.py` to keep highlights/notes |
+| "Where is the page about X?" / everything to read, in one place | `Notes/index.html` (home page, search box; open via `python3 Notes/serve_notes.py` → http://127.0.0.1:8780/); rebuild with `python3 Notes/tools/build_home.py` after adding pages |
+| Read a chapter without the book (LLM, system design, trading, people skills, CAN bus) | `Notes/llm/index.html`, `Notes/system_design/<book>/index.html`, `Notes/trading/<book>/index.html`, `Notes/product_thinking/how_to_win_friends/index.html` (Carnegie), `Notes/embedded/can_guide/index.html` (CAN bus; **missing from disk since 2026-11-26**, see `Notes/AGENTS.md`) — open through `python3 Notes/serve_notes.py` to keep highlights/notes |
 | How to build a new study page / add pictures                | `docs/PIPELINE.md`, then `docs/PAGE_SPEC.md`, `docs/ILLUSTRATIONS.md` |
 | Which helper agent does what                                | `.claude/agents/*.md` |
-| Docker, Linux, GCP VMs, JavaScript, Solidity notes          | `Notes/AGENTS.md` |
-| Trading formulas (Kelly, Sharpe, Black–Scholes, GARCH, OU…) | `Notes/trading/trading_equations.md` |
+| Python, JavaScript, Docker, Linux notes and cheat-sheets    | `Notes/programming/` (rows in `Notes/AGENTS.md`) |
+| My trading notes (concepts, indicators, strategies, backtest results) | `Notes/trading/AGENTS.md` |
+| Scripts that build, check or decorate study pages           | `Notes/tools/` (table in `Notes/AGENTS.md`) |
+| How to learn forex (roadmap, 200+ resources, US setup, backtesting) | `Notes/trading/forex/index.html` (interactive) or `Notes/trading/forex/forex_learning_path.md` (text) |
+| Trading formulas (Kelly, Sharpe, Black–Scholes, GARCH, OU…) | `Notes/trading/concepts/trading_equations.md` |
 | The 6-month backend roadmap / what to study next            | `Notes/syllabus.html` |
 | Interview prep: topics + questions for any topic or project  | `Notes/career/interview-topics/index.html` (pages to read); sources and the rest of career/ → `Notes/career/AGENTS.md` |
 | Building or running something                               | `projects/AGENTS.md` |

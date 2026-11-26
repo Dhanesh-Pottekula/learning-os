@@ -30,7 +30,7 @@ One scene = one picture:
 | Gemini pictures | `tools/gemini_relay.py` + `tools/gemini_relay_page.js` in a signed-in Gemini tab | `tools/AGENTS.md`. Message sent = `"Generate an image. " + scene + " " + STYLE` (STYLE lives in `gemini_relay_page.js`) |
 | AIRA pictures | skill `aira-pictures` + `tools/aira_images/` through the user's AIRA account | `.claude/skills/aira-pictures/SKILL.md`. Message sent = `"Generate an image of this scene for me: " + scene`; AIRA's house style (square watercolour) is added by AIRA's backend |
 | SVG pictures | agent `svg-illustrator` | `.claude/agents/svg-illustrator.md` + `tools/SVG_ILLUS_STYLE.md` |
-| Placing | `python3 Notes/llm/illus_insert.py Notes/<group>/<book>` | uses `.webp` if present, else `.svg`; skips scenes without an image; re-runnable (`<!-- illus -->` markers) |
+| Placing | `python3 Notes/tools/illus_insert.py Notes/<group>/<book>` | uses `.webp` if present, else `.svg`; skips scenes without an image; re-runnable (`<!-- illus -->` markers) |
 | Review | `python3 tools/contact_sheet.py <out.jpg> <images…>` then look at it | catches duplicates and off-topic pictures |
 
 ## Style (both sources)

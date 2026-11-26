@@ -10,12 +10,13 @@ Who does each step: you, a helper agent from `.claude/agents/`, or a script.
  4 review + enrich                agent: page-builder (passes 2 and 3)
  5 picture prompts                agent: scene-writer                   → <book>/illus/scenes*.json
  6 pictures                       Gemini relay (.webp) or agent: svg-illustrator (.svg)  → <book>/illus/
- 7 place pictures in the page     python3 Notes/llm/illus_insert.py Notes/<group>/<book>
- 8 light/dark switch              python3 Notes/llm/theme_toggle.py Notes/<group>
- 8b highlights + notes            python3 Notes/llm/annotate_inject.py Notes/<group>
- 9 index page (LLM books)         python3 Notes/llm/build_index.py
- 9b home page (every book)        python3 Notes/build_home.py  (new book → add it to SECTIONS first)
-10 check                          agent: page-checker  (runs Notes/llm/check_page.py + browser checks)
+ 7 place pictures in the page     python3 Notes/tools/illus_insert.py Notes/<group>/<book>
+ 8 light/dark switch              python3 Notes/tools/theme_toggle.py Notes/<group>
+ 8b highlights + notes            python3 Notes/tools/annotate_inject.py Notes/<group>
+ 9 index page (LLM books)         python3 Notes/tools/build_llm_index.py
+ 9a index page (other books)      python3 Notes/tools/build_book_index.py   (books listed in its BOOKS; hand-made indexes are kept)
+ 9b home page (every book)        python3 Notes/tools/build_home.py  (new book → add it to SECTIONS first)
+10 check                          agent: page-checker  (runs Notes/tools/check_page.py + browser checks)
 11 commit                         inside Notes/, then `git add Notes` + commit in learning-os
 ```
 
@@ -42,7 +43,7 @@ All three steps can be re-run safely.
 ## 8–9. Theme switch and index
 `theme_toggle.py` adds the ☀/☾ button (light/dark, remembered across pages) between
 `<!-- theme:start -->`/`<!-- theme:end -->` markers; canvases redraw on the `themechange` event.
-`build_index.py` rebuilds `Notes/llm/index.html` and the LLM book indexes (and adds the switch to them).
+`build_llm_index.py` rebuilds `Notes/llm/index.html` and the LLM book indexes (and adds the switch to them).
 `build_home.py` rebuilds `Notes/index.html`, the home page that links every page; new chapters of a listed book
 appear on their own, a new book needs one line in its `SECTIONS` (until then it shows under "Other pages").
 
@@ -50,10 +51,10 @@ appear on their own, a new book needs one line in its `SECTIONS` (until then it 
 `<!-- annotate:end -->`) so the page gets a highlighter dock (5 colours, pin a note anywhere, eraser, show/hide) and
 draggable note cards in the side margin, joined to the text by a line (hidden until shown on phones). Read pages through `python3 Notes/serve_notes.py` (http://127.0.0.1:8780, launch.json
 `notes-server`) so each page's notes save beside it as `<page>.notes.json`; otherwise they stay in the browser only.
-`build_index.py` adds the tag to the index pages too.
+`build_llm_index.py` adds the tag to the index pages too.
 
 ## 10. Check
-`python3 Notes/llm/check_page.py <book dir> <page.html> <chapter no.>` — figures used once, every image
+`python3 Notes/tools/check_page.py <book dir> <page.html> <chapter no.>` — figures used once, every image
 exists, no external scripts, every inline script parses. Then in the browser pane (preview servers in
 `.claude/launch.json`): no console errors, readable contrast in both themes, no horizontal scroll at 375px.
 

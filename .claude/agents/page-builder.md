@@ -26,7 +26,7 @@ backend/AI engineer interviews, who reads the page instead of the chapter.
   boxes are added later by the illustration pipeline — do not add images yourself.
 
 ## Finish
-- `python3 Notes/llm/check_page.py <book dir> <file> <chapter no.>` (chapter 0 for preface/afterword) → 0 problems.
+- `python3 Notes/tools/check_page.py <book dir> <file> <chapter no.>` (chapter 0 for preface/afterword) → 0 problems.
 - `tail -c 20 <file>` shows `</html>`; the last plate's pdf chip reaches the chapter's last pdf page.
 - Only touch your own chapter file. Helper scripts go in your own scratch subfolder.
 - Final reply (short): path, size, plates, figures used, checker result, anything not covered.

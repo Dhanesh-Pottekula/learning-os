@@ -2,7 +2,7 @@
 
 Fallback for the study-page illustrations when Gemini is not available (daily limit, no API key).
 One file per scene: `<book>/illus/<name>.svg`, drawn from that scene's `scene` text in `<book>/illus/scenes*.json`.
-`Notes/llm/illus_insert.py` uses `<name>.webp` (Gemini) when it exists, else `<name>.svg`.
+`Notes/tools/illus_insert.py` uses `<name>.webp` (Gemini) when it exists, else `<name>.svg`.
 Reference drawing: `Notes/system_design/ddia/illus/ch01_sweet_shop_scaling.svg` — open it before drawing.
 
 ## Canvas

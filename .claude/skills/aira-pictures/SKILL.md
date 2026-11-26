@@ -15,7 +15,7 @@ Paths: AIRA backend `/Users/dhanesh/Desktop/airaai/aira_temp/aira-api`; `S` = th
 
 ## Steps
 
-1. **Scenes first.** `python3 Notes/llm/illus_status.py <book>` — boxes with no scene get none from AIRA; run
+1. **Scenes first.** `python3 Notes/tools/illus_status.py <book>` — boxes with no scene get none from AIRA; run
    the `scene-writer` agent for them first if the user wants every box filled.
 2. **Job list.** `python3 tools/aira_images/make_jobs.py <book> $S/aira_jobs.json --replace-svg`
    (drop `--replace-svg` to only fill boxes with no picture).
