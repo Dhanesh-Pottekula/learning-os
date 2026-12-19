@@ -5,3 +5,5 @@ __pycache__/
 tools/bin/
 tools/gemini_relay.log
 .claude/settings.local.json
+projects/job-apply/my-data/
+projects/job-apply/engine/scripts/answers.bundle.js

@@ -1,0 +1,70 @@
+{
+  "facts": {
+    "name": "Alex Kumar",
+    "first": "Alex",
+    "last": "Kumar",
+    "email": "alex.kumar@example.com",
+    "phone": "9876543210",
+    "phoneIntl": "+91 9876543210",
+    "city": "Bengaluru",
+    "preferredLocation": "Bengaluru",
+    "country": "India",
+    "linkedin": "https://www.linkedin.com/in/alex-kumar/",
+    "github": "https://github.com/alex-kumar",
+    "portfolio": "https://alexkumar.dev",
+    "company": "Acme Labs",
+    "title": "Software Engineer",
+    "totalYears": "3",
+    "totalExact": "2 years 10 months",
+    "current": {
+      "lakh": "12",
+      "rupees": "1200000",
+      "monthly": "100000"
+    },
+    "expected": {
+      "lakh": "18",
+      "rupees": "1800000",
+      "monthly": "150000"
+    },
+    "noticeDays": "30",
+    "servingNotice": false,
+    "currentlyEmployed": true,
+    "degree": "B.Tech, Computer Science",
+    "degreeIsCS": true,
+    "hasMastersOrPhd": false,
+    "tier1Institute": false,
+    "university": "Example Institute of Technology",
+    "cgpa": "8.2",
+    "marks10th": "92",
+    "marks12th": "88",
+    "gradYear": "2023",
+    "teamSize": "3",
+    "selfRatingOutOf5": "4",
+    "selfRatingOutOf10": "7",
+    "defaultKnownYears": "2",
+    "unknownSkillGuess": "2",
+    "ctcCombinedText": "Current CTC 12 LPA, expected CTC 18 LPA",
+    "noticeText": "Notice period is 30 days; not serving notice yet",
+    "reasonForChange": "I want to work on larger-scale backend and AI systems with a stronger engineering team.",
+    "holdingOffers": "I am not holding any offers at the moment."
+  },
+  "preferences": {
+    "authorizedCountry": "india",
+    "requiresVisaSponsorship": false,
+    "preferredCities": ["bengaluru", "bangalore", "hyderabad", "remote"],
+    "disallowedCities": [
+      "mumbai", "pune", "delhi", "ncr", "noida", "gurugram", "gurgaon",
+      "chennai", "kolkata", "ahmedabad", "coimbatore", "kochi", "jaipur",
+      "indore", "chandigarh", "mohali"
+    ],
+    "nightShiftOk": false,
+    "contractOk": false,
+    "saturdayOk": false,
+    "minExpectedLpa": 18
+  },
+  "skills": {
+    "aiMlCountsAsKnown": true,
+    "knownPattern": "\\b(python|fastapi|django|node(\\.?js)?|express(\\.?js)?|javascript|typescript|react(\\.?js)?|next(\\.?js)?|sql|postgres(ql)?|mongo(db)?|redis|docker|aws|rest(ful)?( apis?)?|apis?|backend|back.?end|front.?end|full.?stack|git|github|ai|llms?|rag|agents?)\\b",
+    "zeroPattern": "\\bjava\\b|spring ?boot|golang|\\.net\\b|c#|c\\+\\+|\\bphp\\b|laravel|\\bruby\\b|\\brust\\b|\\bscala\\b|kotlin|\\bswift\\b|android|\\bios\\b|flutter|angular|\\bvue\\b|kubernetes|\\bk8s\\b|kafka|\\bspark\\b|databricks|snowflake|pytorch|tensorflow|salesforce|\\bsap\\b|blockchain|solidity|embedded|oracle|cobol"
+  }
+}

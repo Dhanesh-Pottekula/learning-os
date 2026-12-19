@@ -47,22 +47,6 @@ Hand-drawn `<book>/illus/<name>.svg` per `tools/SVG_ILLUS_STYLE.md` (reference: 
 `illus_insert.py` uses `<name>.webp` if present, else `<name>.svg`. To review SVGs: `qlmanage -t` crops 960×640 to a square,
 so render a copy with a square viewBox, or open a grid of `<img>` tags in the browser. `tools/contact_sheet.py` handles webp only.
 
-## aira_images (pictures through the user's own AIRA account)
-
-Sends each scene as a real chat turn to a locally running AIRA backend, signed in as the user, exactly like the
-mobile app (`omni.send_user_query`, then `omni.resolve_slot` → `generate_image` for the model's `GeneratedImage`),
-and saves the Gemini picture AIRA returns as `<name>.webp`. Full steps: skill `.claude/skills/aira-pictures/SKILL.md`.
-
-| File | What it does |
-|------|--------------|
-| `aira_images/make_jobs.py <book> <jobs.json> [--replace-svg]` | scenes still needing a picture (or only an SVG) |
-| `aira_images/helper.py <jobs.json> <out_dir> [8790]` | local CORS helper: serves jobs + `driver.js`, downloads and converts results |
-| `aira_images/driver.js` | runs inside the signed-in AIRA page (`localhost:8000`); 2 lanes, one session per chapter |
-| `aira_images/install.py <out_dir> <book>` | copies webps into `<book>/illus/` (skips repeated descriptions) and runs `illus_insert.py` |
-
-Backend: `.claude/launch.json` entry `aira-api` (port 8000). The user signs in with Google themselves; the link
-lives 10 minutes. Never reload the AIRA tab during a run.
-
 ## SVG illustrations and review
 
 - `SVG_ILLUS_STYLE.md` — the drawing contract for hand-made SVG pictures (canvas, palette, figures, labels).

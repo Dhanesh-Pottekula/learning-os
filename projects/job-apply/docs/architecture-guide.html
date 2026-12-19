@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>job-apply-kit — Architecture &amp; Setup Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @top-left {
+      content: "job-apply-kit · Architecture & Setup Guide";
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Multi-Platform AI Job Search System";
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "Shareable Engine Edition — Zero Private Data";
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #94a3b8;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #475569;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.5;
+    color: #1e293b;
+    background: #ffffff;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, #0f172a 0%, #1e293b 52%, #0f3d5e 100%);
+    color: #f8fafc;
+    padding: 26mm 22mm 22mm 22mm;
+    position: relative;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .cover h1 {
+    font-size: 34pt;
+    line-height: 1.1;
+    margin: 0 0 14px 0;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #ffffff;
+  }
+
+  .cover h1 span {
+    color: #38bdf8;
+  }
+
+  .cover-sub {
+    font-size: 13pt;
+    line-height: 1.5;
+    color: #cbd5e1;
+    max-width: 155mm;
+    margin: 0 0 28px 0;
+    font-weight: 400;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 12px;
+    margin: 10px 0 26px 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .stat-num {
+    font-size: 19pt;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 8pt;
+    color: #cbd5e1;
+    line-height: 1.3;
+  }
+
+  .cover-box {
+    background: rgba(15, 23, 42, 0.55);
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+
+  .cover-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 10.5pt;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+  }
+
+  .cover-box ul {
+    margin: 0;
+    padding-left: 16px;
+    color: #cbd5e1;
+    font-size: 9.2pt;
+    line-height: 1.55;
+  }
+
+  .cover-box li {
+    margin-bottom: 4px;
+  }
+
+  .cover-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #94a3b8;
+  }
+
+  .cover code {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 8.2pt;
+  }
+
+  /* Section Headings */
+  h2 {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #0284c7;
+    page-break-after: avoid;
+    letter-spacing: -0.3px;
+  }
+
+  .sec-num {
+    color: #0284c7;
+    margin-right: 6px;
+  }
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0f3d5e;
+    margin: 13px 0 5px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+  }
+
+  ul, ol {
+    margin: 0 0 9px 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 3.5px;
+  }
+
+  /* Diagrams & Visual Containers */
+  .diagram-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0 14px 0;
+    break-inside: avoid;
+  }
+
+  .diagram-caption {
+    font-size: 8pt;
+    color: #475569;
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin: 10px 0 12px 0;
+    break-inside: avoid;
+    font-size: 9pt;
+  }
+
+  .callout-info {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    color: #0c4a6e;
+  }
+
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    color: #78350f;
+  }
+
+  .callout-success {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    color: #14532d;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  /* Code Blocks & Inline Code */
+  code {
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 8.4pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 7.4pt;
+    line-height: 1.44;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 7px 0 11px 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    break-inside: avoid;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .prompt-box {
+    background: #f8fafc;
+    border: 1.5px dashed #0284c7;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin: 8px 0 12px 0;
+    font-size: 8.7pt;
+    color: #0f172a;
+    break-inside: avoid;
+  }
+
+  .prompt-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #0284c7;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 13px 0;
+    font-size: 8.4pt;
+    line-height: 1.38;
+  }
+
+  th {
+    background: #0f172a;
+    color: #f8fafc;
+    text-align: left;
+    padding: 6.5px 8px;
+    font-weight: 700;
+    font-size: 8.2pt;
+  }
+
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Grids */
+  .two-col {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0 12px 0;
+  }
+
+  .col {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+
+  .col h4 {
+    margin: 0 0 6px 0;
+    font-size: 9.5pt;
+    color: #0f172a;
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 7.4pt;
+    font-weight: 700;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .pill-pub { background: #dcfce7; color: #166534; }
+  .pill-priv { background: #fee2e2; color: #991b1b; }
+  .pill-blue { background: #e0f2fe; color: #075985; }
+
+  .rule-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px 0;
+  }
+
+  .rule-card {
+    width: 48.8%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0284c7;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 8.3pt;
+    break-inside: avoid;
+  }
+
+  .rule-card.danger { border-top-color: #dc2626; }
+  .rule-card.quality { border-top-color: #16a34a; }
+
+  .rule-card strong {
+    display: block;
+    color: #0f172a;
+    margin-bottom: 2px;
+    font-size: 8.6pt;
+  }
+
+  .step-block {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+  }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-badge">Architecture &amp; Setup Handbook · v2.0</div>
+    <h1>job-apply-<span>kit</span></h1>
+    <p class="cover-sub">
+      A multi-platform AI job application system built for <strong>Antigravity</strong> (and Claude Code) + <strong>BrowserOS Neo</strong>. Parallel workers apply across 12 job portals, reply to recruiter questionnaires, prevent duplicates atomically, and keep every piece of personal data strictly private.
+    </p>
+
+    <div class="cover-stats">
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Supported Job Portals &amp; Cold Outreach Channels</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Enforced Safety, Privacy &amp; Human-Tone Hard Rules</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Clean Layers: Shareable <code>engine/</code> &amp; Private <code>my-data/</code></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15 min</div>
+        <div class="stat-label">End-to-End Friend Setup via <code>./setup.sh</code></div>
+      </div>
+    </div>
+
+    <div class="cover-box">
+      <h3>What This Guide Covers</h3>
+      <ul>
+        <li><strong>System Architecture:</strong> Parent Manager + parallel Worker Subagents controlling your real signed-in browser via BrowserOS Neo MCP.</li>
+        <li><strong>Two-Layer Repo Design:</strong> How shareable playbooks/scripts stay 100% separate from private resumes, salary data, and logs.</li>
+        <li><strong>Verified Application Pipeline:</strong> Atomic deduplication (<code>seen.sh</code>), JSON-driven form matching (<code>answers.js</code>), site-confirmed proofs, and automated stats (<code>stats.py</code>).</li>
+        <li><strong>15-Minute Setup Walkthrough:</strong> Exact commands, copy-paste AI onboarding prompt, verification tests, and daily operating commands.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span>Built for Antigravity · Claude Code · BrowserOS Neo MCP</span>
+    <span>Clean Shareable Edition · Safe to Distribute</span>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: SYSTEM ARCHITECTURE ==================== -->
+<h2><span class="sec-num">01</span> High-Level System Architecture</h2>
+<p>
+  Traditional job bots fail because they run fragile headless scrapers, trigger instant bot blocks, paste robotic AI cover letters, or apply to the same company twice across platforms. <strong>job-apply-kit</strong> solves all four problems using a <strong>Manager–Worker AI architecture</strong> driving your own persistent browser session through <strong>BrowserOS Neo MCP</strong>.
+</p>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 760 335" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+      </marker>
+    </defs>
+
+    <!-- Top Layer: User & Parent Manager -->
+    <rect x="20" y="14" width="165" height="62" rx="9" fill="#0f172a"/>
+    <text x="102" y="37" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">You (Candidate)</text>
+    <text x="102" y="53" fill="#94a3b8" font-size="9" text-anchor="middle">Triggers runs · Reviews</text>
+    <text x="102" y="65" fill="#94a3b8" font-size="9" text-anchor="middle">needs-action.md &amp; interviews</text>
+
+    <line x1="185" y1="45" x2="232" y2="45" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+    <rect x="236" y="10" width="290" height="70" rx="9" fill="#0284c7"/>
+    <text x="381" y="32" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">Parent Manager Agent (Orchestrator)</text>
+    <text x="381" y="48" fill="#e0f2fe" font-size="9.2" text-anchor="middle">Spawns 1 subagent per platform · Never drives browser directly</text>
+    <text x="381" y="62" fill="#e0f2fe" font-size="9.2" text-anchor="middle">Audits verified logs · Runs stats.py · Manages /schedule crons</text>
+
+    <!-- Right Box: Single Source of Truth -->
+    <rect x="556" y="10" width="186" height="70" rx="9" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="649" y="30" fill="#14532d" font-size="10.5" font-weight="700" text-anchor="middle">Shareable engine/</text>
+    <text x="649" y="45" fill="#166534" font-size="8.8" text-anchor="middle">SKILL.md (15 Hard Rules)</text>
+    <text x="649" y="58" fill="#166534" font-size="8.8" text-anchor="middle">12 Platform Playbooks</text>
+    <text x="649" y="71" fill="#166534" font-size="8.8" text-anchor="middle">Symlinked to Antigravity/Claude</text>
+    <line x1="556" y1="45" x2="530" y2="45" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+
+    <!-- Fan out arrows to Worker Subagents -->
+    <line x1="310" y1="80" x2="115" y2="122" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="355" y1="80" x2="290" y2="122" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="405" y1="80" x2="465" y2="122" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+    <line x1="450" y1="80" x2="640" y2="122" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Middle Layer: Parallel Worker Subagents -->
+    <rect x="26" y="126" width="166" height="58" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="109" y="146" fill="#0f172a" font-size="10.5" font-weight="700" text-anchor="middle">Worker: LinkedIn</text>
+    <text x="109" y="160" fill="#475569" font-size="8.5" text-anchor="middle">Easy Apply + External ATS</text>
+    <text x="109" y="173" fill="#0284c7" font-size="8" font-weight="600" text-anchor="middle">Model: flash · Own Tab</text>
+
+    <rect x="205" y="126" width="166" height="58" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="288" y="146" fill="#0f172a" font-size="10.5" font-weight="700" text-anchor="middle">Worker: Naukri &amp; Foundit</text>
+    <text x="288" y="160" fill="#475569" font-size="8.5" text-anchor="middle">Chatbot + Quick Apply</text>
+    <text x="288" y="173" fill="#0284c7" font-size="8" font-weight="600" text-anchor="middle">Model: flash · Own Tab</text>
+
+    <rect x="384" y="126" width="166" height="58" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="467" y="146" fill="#0f172a" font-size="10.5" font-weight="700" text-anchor="middle">Worker: Cutshort / Wellfound</text>
+    <text x="467" y="160" fill="#475569" font-size="8.5" text-anchor="middle">Pending Qs First + Notes</text>
+    <text x="467" y="173" fill="#0284c7" font-size="8" font-weight="600" text-anchor="middle">Model: flash · Own Tab</text>
+
+    <rect x="563" y="126" width="175" height="58" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="650" y="146" fill="#0f172a" font-size="10.5" font-weight="700" text-anchor="middle">Worker: Cold Email / YC / ATS</text>
+    <text x="650" y="160" fill="#475569" font-size="8.5" text-anchor="middle">Greenhouse, Hiring Posts, Gmail</text>
+    <text x="650" y="173" fill="#0284c7" font-size="8" font-weight="600" text-anchor="middle">Model: flash · Own Tab</text>
+
+    <!-- Arrows down to Bottom Layer -->
+    <line x1="160" y1="184" x2="185" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="288" y1="184" x2="265" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="467" y1="184" x2="485" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="650" y1="184" x2="615" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Bottom Left: BrowserOS Neo -->
+    <rect x="24" y="236" width="335" height="86" rx="9" fill="#0f3d5e"/>
+    <text x="191" y="258" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">BrowserOS Neo MCP (127.0.0.1:9010)</text>
+    <text x="191" y="274" fill="#bae6fd" font-size="9" text-anchor="middle">Real persistent browser signed into your Google &amp; Job Portals</text>
+    <text x="191" y="289" fill="#cbd5e1" font-size="8.5" text-anchor="middle">• Never types passwords/OTPs · Uses real click/fill/upload tools</text>
+    <text x="191" y="303" fill="#cbd5e1" font-size="8.5" text-anchor="middle">• Every worker opens &amp; immediately closes its own tabs (Rule 14)</text>
+
+    <!-- Bottom Right: Private my-data/ -->
+    <rect x="382" y="236" width="358" height="86" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="561" y="257" fill="#991b1b" font-size="11.5" font-weight="700" text-anchor="middle">Private my-data/ (100% .gitignore'd)</text>
+    <text x="561" y="273" fill="#7f1d1d" font-size="8.8" text-anchor="middle">profile.json · profile.md · quick-answers.md · writing-proofs.md</text>
+    <text x="561" y="288" fill="#7f1d1d" font-size="8.8" text-anchor="middle">resume/Resume.pdf (ONLY file ever uploaded)</text>
+    <text x="561" y="303" fill="#7f1d1d" font-size="8.8" text-anchor="middle">state/seen.tsv (atomic O_APPEND lock) · logs/YYYY-MM/ · needs-action.md</text>
+  </svg>
+  <div class="diagram-caption">Figure 1: Manager–Worker architecture separating generic playbooks (engine/) from private candidate state (my-data/) over BrowserOS Neo MCP.</div>
+</div>
+
+<div class="two-col">
+  <div class="col">
+    <h4>Why Parent + Parallel Subagents?</h4>
+    <ul>
+      <li><strong>Context isolation:</strong> Each platform has different DOM quirks and long page snapshots. One worker per platform keeps context clean and fast.</li>
+      <li><strong>Cost &amp; speed:</strong> The strong parent model orchestrates and audits logs; lightweight <code>flash</code> subagents handle browser interaction in parallel.</li>
+      <li><strong>Verified accounting:</strong> The parent never trusts vague summaries — it audits actual log rows with <code>stats.py</code>.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h4>Why BrowserOS Neo MCP?</h4>
+    <ul>
+      <li><strong>Real signed-in profile:</strong> You log into LinkedIn, Naukri, Cutshort, Wellfound, and Gmail once in BrowserOS Neo. The agent never needs your passwords.</li>
+      <li><strong>Human-like interaction:</strong> Uses accessibility snapshots, real keystrokes, and file upload hooks rather than detectable headless scrapers.</li>
+      <li><strong>Live visibility:</strong> You can watch or pause any tab directly on your screen at any time.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: TWO-LAYER FOLDER DESIGN ==================== -->
+<h2 class="page-break"><span class="sec-num">02</span> Two-Layer Repository &amp; Symlink Architecture</h2>
+<p>
+  The core design principle of <strong>job-apply-kit</strong> is strict separation between <strong>reusable engine logic</strong> and <strong>private personal data</strong>. Because <code>my-data/</code> and the compiled browser bundle (<code>answers.bundle.js</code>) are strictly <code>.gitignore</code>'d, you can share the kit with friends or pull engine updates with <code>git pull</code> without ever leaking PII or overwriting your personal configuration.
+</p>
+
+<pre><code>job-apply/
+├── README.md                        # 15-minute setup guide &amp; copy-paste AI onboarding prompt
+├── AGENTS.md                        # Workspace index for coding agents
+├── setup.sh                         # Idempotent 1-command installer &amp; symlink configurator
+├── .gitignore                       # Blocks my-data/ &amp; engine/scripts/answers.bundle.js from git
+├── docs/                            # This architecture handbook (HTML + PDF)
+│
+├── engine/                          # [PUBLIC / SHAREABLE] — 0% personal data
+│   ├── SKILL.md                     # Master skill: 15 Hard Rules, workflow, 4-point answer review
+│   ├── logging.md                   # Standardized log tables, seen.sh protocol, site proof matrix
+│   ├── writing-guide.md             # Anti-AI human-tone rules &amp; length presets
+│   ├── platforms/               # 12 platform playbooks (LinkedIn, Naukri, Cutshort, etc.)
+│   ├── scripts/
+│   │   ├── seen.sh              # Atomic cross-platform dedupe lock (company + role)
+│   │   ├── answers.js           # Pure-function question matcher driven by profile.json
+│   │   ├── build-answers.js     # Compiles profile.json + answers.js -&gt; answers.bundle.js
+│   │   ├── test-answers.js      # 78 automated unit tests validating YOUR profile.json
+│   │   ├── stats.py             # Aggregates verified counts across monthly logs
+│   │   ├── linkedin-easy-apply.js # Page-side helper for LinkedIn Easy Apply forms
+│   │   ├── naukri.js / foundit.js # Page-side helpers for Naukri &amp; Foundit API proof
+│   │   └── notify.sh            # macOS desktop alert dialog when urgent action is needed
+│   └── templates/                   # Starter configs copied into my-data/ by setup.sh
+│       ├── profile.example.json
+│       ├── profile.example.md
+│       ├── quick-answers.example.md
+│       ├── writing-proofs.example.md
+│       └── resume/README.md
+│
+└── my-data/                         # [PRIVATE / .gitignore'd] — NEVER commit or share
+    ├── profile.json                 # Structured JSON facts, CTC, notice, cities, known/zero skills
+    ├── profile.md                   # Full career narrative, target roles, skip boundaries
+    ├── quick-answers.md             # Fast top-of-session lookup sheet for every worker
+    ├── writing-proofs.md            # Your 5–10 real project stories &amp; verified metrics table
+    ├── resume/
+    │   ├── Resume.pdf               # ONLY file ever uploaded (Hard Rule 3)
+    │   └── archive/                 # Old PDF / LaTeX resume versions
+    ├── state/
+    │   ├── seen.tsv                 # Append-only atomic deduplication ledger
+    │   ├── needs-action.md          # STOP-rule blockers &amp; interview slots needing YOUR review
+    │   ├── daily-stats-auto.md      # Auto-generated verified counts from stats.py
+    │   └── important-emails.md      # High-signal recruiter emails &amp; assessments
+    └── logs/
+        └── YYYY-MM/                 # Clean monthly buckets
+            ├── applies/             # log-&lt;platform&gt;-YYYY-MM-DD.md
+            ├── gmail/               # gmail-check-YYYY-MM-DD-HHMM.md
+            └── cold-email/          # log-cold-email-YYYY-MM-DD.md</code></pre>
+
+<div style="break-inside: avoid;">
+<h3>Single Source of Truth (Zero Config Drift)</h3>
+<p>
+  When you run <code>./setup.sh</code>, it creates lightweight pointers so Antigravity, Claude Code, and every shell/Node/Python script read from the exact same files without copying anything:
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:36%">Pointer / Symlink</th>
+      <th style="width:34%">Target</th>
+      <th style="width:30%">Why It Matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>~/.gemini/config/.../skills/job-apply</code></td>
+      <td><code>&lt;repo&gt;/engine</code> <span class="pill pill-pub">symlink</span></td>
+      <td>Antigravity reads engine updates immediately after <code>git pull</code>.</td>
+    </tr>
+    <tr>
+      <td><code>~/.claude/skills/job-apply</code></td>
+      <td><code>&lt;repo&gt;/engine</code> <span class="pill pill-pub">symlink</span></td>
+      <td>Claude Code shares the exact same rules and playbooks.</td>
+    </tr>
+    <tr>
+      <td><code>~/.config/job-apply/data-dir</code></td>
+      <td><code>&lt;repo&gt;/my-data</code> <span class="pill pill-priv">path file</span></td>
+      <td><code>seen.sh</code>, <code>answers.js</code>, and <code>stats.py</code> locate your private data from any folder.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== SECTION 3: PIPELINE & ENGINE MECHANICS ==================== -->
+<h2><span class="sec-num">03</span> Verified Application Pipeline &amp; Script Mechanics</h2>
+<p>
+  Every single job application across every platform follows the same strict 10-step state machine. No worker is allowed to skip steps, guess sensitive fields, or count an unverified click.
+</p>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 760 198" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+      <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      </marker>
+    </defs>
+
+    <!-- Row 1: Steps 1 -> 5 -->
+    <rect x="10" y="14" width="132" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="76" y="34" fill="#0c4a6e" font-size="9.5" font-weight="700" text-anchor="middle">1. Search Newest</text>
+    <text x="76" y="48" fill="#0369a1" font-size="8" text-anchor="middle">Sort by date (24h–3d)</text>
+    <text x="76" y="59" fill="#0369a1" font-size="8" text-anchor="middle">Hard Rule 15</text>
+
+    <line x1="142" y1="40" x2="158" y2="40" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="162" y="14" width="132" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="228" y="34" fill="#0c4a6e" font-size="9.5" font-weight="700" text-anchor="middle">2. Read Full JD</text>
+    <text x="228" y="48" fill="#0369a1" font-size="8" text-anchor="middle">Check stack, yrs, pay,</text>
+    <text x="228" y="59" fill="#0369a1" font-size="8" text-anchor="middle">city, contract fit</text>
+
+    <line x1="294" y1="40" x2="310" y2="40" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="314" y="14" width="132" height="52" rx="7" fill="#0f172a"/>
+    <text x="380" y="34" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">3. seen.sh claim</text>
+    <text x="380" y="48" fill="#38bdf8" font-size="8" text-anchor="middle">Atomic O_APPEND lock</text>
+    <text x="380" y="59" fill="#cbd5e1" font-size="8" text-anchor="middle">SEEN/LOST = Skip</text>
+
+    <line x1="446" y1="40" x2="462" y2="40" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="466" y="14" width="132" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="532" y="34" fill="#0c4a6e" font-size="9.5" font-weight="700" text-anchor="middle">4. Fill &amp; Write</text>
+    <text x="532" y="48" fill="#0369a1" font-size="8" text-anchor="middle">answers.js + profile.md</text>
+    <text x="532" y="59" fill="#0369a1" font-size="8" text-anchor="middle">Human note (Rule 13)</text>
+
+    <line x1="598" y1="40" x2="614" y2="40" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="618" y="14" width="132" height="52" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+    <text x="684" y="34" fill="#78350f" font-size="9.5" font-weight="700" text-anchor="middle">5. Read-Back Gate</text>
+    <text x="684" y="48" fill="#92400e" font-size="8" text-anchor="middle">Verify fields, Resume.pdf,</text>
+    <text x="684" y="59" fill="#92400e" font-size="8" text-anchor="middle">zero STOP questions</text>
+
+    <!-- Connector down from Step 5 to Step 6 -->
+    <line x1="684" y1="66" x2="684" y2="112" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <!-- STOP escape branch from Step 5 -->
+    <rect x="10" y="116" width="132" height="58" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="76" y="135" fill="#991b1b" font-size="9.5" font-weight="700" text-anchor="middle">STOP / Blocker?</text>
+    <text x="76" y="149" fill="#7f1d1d" font-size="8" text-anchor="middle">Do NOT submit. Log URL</text>
+    <text x="76" y="161" fill="#7f1d1d" font-size="8" text-anchor="middle">to needs-action.md + close</text>
+
+    <!-- Row 2: Steps 6 <- 9 (right to left flow for clean snake layout) -->
+    <rect x="618" y="116" width="132" height="58" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="684" y="135" fill="#14532d" font-size="9.5" font-weight="700" text-anchor="middle">6. Submit &amp; Proof</text>
+    <text x="684" y="149" fill="#166534" font-size="8" text-anchor="middle">Wait for site confirmation</text>
+    <text x="684" y="161" fill="#166534" font-size="8" text-anchor="middle">No proof = unconfirmed</text>
+
+    <line x1="618" y1="145" x2="602" y2="145" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="466" y="116" width="132" height="58" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="532" y="135" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">7. Log &amp; Commit</text>
+    <text x="532" y="149" fill="#475569" font-size="8" text-anchor="middle">Append row to daily log</text>
+    <text x="532" y="161" fill="#475569" font-size="8" text-anchor="middle">Run seen.sh applied</text>
+
+    <line x1="466" y1="145" x2="450" y2="145" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="314" y="116" width="132" height="58" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="380" y="135" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">8. Close Tab &amp; Pace</text>
+    <text x="380" y="149" fill="#475569" font-size="8" text-anchor="middle">Close job tab immediately</text>
+    <text x="380" y="161" fill="#475569" font-size="8" text-anchor="middle">Hard Rule 14 · Pace delay</text>
+
+    <line x1="314" y1="145" x2="298" y2="145" stroke="#0284c7" stroke-width="1.6" marker-end="url(#a2)"/>
+
+    <rect x="162" y="116" width="132" height="58" rx="7" fill="#0f172a"/>
+    <text x="228" y="135" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">9. Audit (stats.py)</text>
+    <text x="228" y="149" fill="#38bdf8" font-size="8" text-anchor="middle">Parent tallies verified logs</text>
+    <text x="228" y="161" fill="#cbd5e1" font-size="8" text-anchor="middle">Updates daily-stats-auto</text>
+
+    <!-- Dashed red line from Step 4/5 to STOP box -->
+    <path d="M 532 66 L 532 90 L 76 90 L 76 112" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#a-red)"/>
+    <text x="304" y="86" fill="#dc2626" font-size="7.8" font-weight="600" text-anchor="middle">If STOP question, OTP, CAPTCHA, or uncovered field</text>
+  </svg>
+  <div class="diagram-caption">Figure 2: End-to-end application state machine enforced on every platform worker.</div>
+</div>
+
+<h3>How the 3 Core Automation Scripts Work Together</h3>
+<ul>
+  <li><strong><code>seen.sh</code> (Atomic Cross-Platform Lock):</strong> Normalizes company names (strips <em>Pvt Ltd, Inc, Technologies, Solutions</em>) and role titles (normalizes <em>Gen AI → genai, Full-Stack → fullstack, Sr./II/SDE</em>) into a canonical key like <code>acme|engineer genai</code>. Appends one short line via atomic <code>O_APPEND</code> to <code>seen.tsv</code> so 5 parallel workers never race or double-apply to the same company+role across LinkedIn and Naukri. Unfinished claims auto-expire after 2 hours.</li>
+  <li><strong><code>answers.js</code> + <code>build-answers.js</code> (Deterministic Form Matcher):</strong> Reads your private <code>my-data/profile.json</code> and evaluates every question in strict precedence: <code>STOP</code> rules first (DOB, PF, interview slots, assessments, disallowed cities, pay negotiation) → exact numeric/CTC/notice/marks lookup → known-skills vs. zero-skills regexes → <code>WRITE</code> flag (triggers human-tone writing from <code>writing-proofs.md</code>) → <code>GUESS</code> or <code>MISS</code>. Running <code>node engine/scripts/build-answers.js</code> bundles your JSON + engine into a git-ignored browser snippet.</li>
+  <li><strong><code>stats.py</code> (Truthful Reporting):</strong> Scans every monthly log under <code>my-data/logs/YYYY-MM/applies/</code> and computes exact verified counts per day and per platform into <code>my-data/state/daily-stats-auto.md</code> — zero manual counting errors.</li>
+</ul>
+
+<!-- ==================== SECTION 4: 12 PLATFORMS & PROOF MATRIX ==================== -->
+<h2 class="page-break"><span class="sec-num">04</span> Supported Platforms &amp; Site-Proof Matrix</h2>
+<p>
+  Every platform has a dedicated playbook in <code>engine/platforms/</code> with search filters, DOM quirks, pacing caps, and its exact <strong>site confirmation proof</strong>. A click or script return value is never counted unless the platform itself confirms submission.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:18%">Platform</th>
+      <th style="width:26%">Application Mode</th>
+      <th style="width:14%">Daily Cap</th>
+      <th style="width:42%">Required Site Proof (Hard Rule 11)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>LinkedIn</strong></td>
+      <td>Easy Apply (slow, 1 / 2–3 min) + External Company Career Links</td>
+      <td>25–30 Easy + 10+ External</td>
+      <td>"Your application was sent to &lt;company&gt;" modal, "Application submitted" on job page, or external ATS confirmation page.</td>
+    </tr>
+    <tr>
+      <td><strong>Naukri</strong></td>
+      <td>Apply button + automated chatbot screening questions</td>
+      <td>Up to 30</td>
+      <td>Page title "Apply Confirmation" showing "Applied to &lt;role&gt;" / "successful for N out of N".</td>
+    </tr>
+    <tr>
+      <td><strong>Cutshort</strong></td>
+      <td><strong>Step A:</strong> Clear pending Questionnaires first. <strong>Step B:</strong> Apply with tailored ~60w note.</td>
+      <td>Up to 30</td>
+      <td>Apply: card switches to "View conversation" &amp; note visible. Questionnaire: "Questionnaire submitted" + read-back verified.</td>
+    </tr>
+    <tr>
+      <td><strong>Wellfound</strong></td>
+      <td>Apply modal + human ~50–60w note + screening questions</td>
+      <td>Up to 30</td>
+      <td>Modal closes, card shows "Applied", and entry appears in <code>wellfound.com/jobs/applications</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Foundit</strong></td>
+      <td>Quick Apply (API status verified)</td>
+      <td>Up to 30</td>
+      <td><code>applicationStatus</code> returns non-null <code>appliedAt</code> (a visible "Applied" badge alone is NOT sufficient).</td>
+    </tr>
+    <tr>
+      <td><strong>Greenhouse / ATS</strong></td>
+      <td>Direct company forms (Greenhouse, Lever, Ashby, Careers) via Google Sign-In</td>
+      <td>Up to 30</td>
+      <td>Confirmation URL/page ("Thank you for applying" / "Your application has been received").</td>
+    </tr>
+    <tr>
+      <td><strong>YC Work at a Startup</strong></td>
+      <td>Short human note directly to startup founders (1 per company)</td>
+      <td>Up to 30</td>
+      <td>Apply button flips to "Applied" and conversation thread appears in Inbox.</td>
+    </tr>
+    <tr>
+      <td><strong>Remote Boards</strong></td>
+      <td>RemoteOK, We Work Remotely, Remotive → destination no-account forms</td>
+      <td>Up to 30</td>
+      <td>Confirmation page on the destination company form (clicking board Apply link is NOT proof).</td>
+    </tr>
+    <tr>
+      <td><strong>Turing &amp; Arc.dev</strong></td>
+      <td>Remote role matches + tailored pitch (Google Sign-In)</td>
+      <td>Up to 30 combined</td>
+      <td>Platform confirmation ("Applied" / visible in My Jobs). Timed coding tests → STOP &amp; log.</td>
+    </tr>
+    <tr>
+      <td><strong>Hiringhood</strong></td>
+      <td>Filtered role applications + tailored note (Google Sign-In)</td>
+      <td>Up to 30</td>
+      <td>Confirmation banner / "Applied" badge on job card.</td>
+    </tr>
+    <tr>
+      <td><strong>Social + Cold Email</strong></td>
+      <td>Recent LinkedIn &amp; X hiring posts → 3–4 line human Gmail cold email + Resume.pdf</td>
+      <td>Up to 30 combined</td>
+      <td>"Message sent" toast AND email verified inside personal Gmail <code>#sent</code> folder.</td>
+    </tr>
+    <tr>
+      <td><strong>X (Draft-First)</strong></td>
+      <td>Finds founder hiring posts, drafts short reply/DM for your review</td>
+      <td>Draft only</td>
+      <td>Never posts or DMs without your explicit approval (Hard Rule 12); proof = visible in thread after approval.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 5: 15 HARD RULES ==================== -->
+<h2 class="page-break"><span class="sec-num">05</span> The 15 Hard Rules (Non-Negotiable Safety Guardrails)</h2>
+<p>
+  These rules sit at the top of <code>engine/SKILL.md</code> and override every other instruction. Whenever a form hits a rule boundary, stopping and appending the link to <code>my-data/state/needs-action.md</code> is considered a <strong>successful, safe outcome</strong>.
+</p>
+
+<div class="rule-grid">
+  <div class="rule-card danger">
+    <strong>Rules 1–2 · Zero Credentials &amp; Zero Gov/Financial IDs</strong>
+    Never type a password, OTP, Aadhaar, PAN, passport, UAN, SSN, bank/card number, or Date of Birth. Login wall or OTP = stop &amp; log to <code>needs-action.md</code>.
+  </div>
+  <div class="rule-card danger">
+    <strong>Rules 3–4 · Resume-Only Upload &amp; Google Sign-In Scope</strong>
+    Upload ONLY <code>my-data/resume/Resume.pdf</code>. Allowed: "Continue with Google" using your signed-in personal Gmail + standard candidate signup terms. Never sign contracts/NDAs or set passwords.
+  </div>
+  <div class="rule-card danger">
+    <strong>Rules 5–6 · No Commitments &amp; Instant Bot Stop</strong>
+    Never accept an interview slot, walk-in, F2F date, or timed test. Any CAPTCHA, bot check, or rate-limit warning immediately stops that platform for the day — zero retries.
+  </div>
+  <div class="rule-card">
+    <strong>Rules 7 &amp; 10 · Strict Honesty &amp; Uncovered Questions</strong>
+    Never claim a skill outside <code>profile.md</code>/resume. Any question not covered by <code>profile.md</code> (and not a harmless default) stops submission and goes to <code>needs-action.md</code>.
+  </div>
+  <div class="rule-card">
+    <strong>Rules 8–9 · Personal Gmail Only &amp; Public Repo Isolation</strong>
+    Send cold emails only from personal Gmail in BrowserOS Neo (never work accounts). Never write personal job data or logs into any public repo.
+  </div>
+  <div class="rule-card">
+    <strong>Rules 11–12 · Site Proof Only &amp; No Public Auto-Posting</strong>
+    Count only site-confirmed submissions. Never auto-follow companies, like, repost, or send public X replies/DMs without explicit approval.
+  </div>
+  <div class="rule-card quality">
+    <strong>Rule 13 · 100% Human-Sounding Writing Only</strong>
+    Short, direct, natural contractions ("I've", "I'd"), 1–2 relevant specifics max. Banned: AI clichés ("passionate", "leverage", "cutting-edge", "I hope this finds you well", em-dash flourishes, metric-stuffing).
+  </div>
+  <div class="rule-card quality">
+    <strong>Rules 14–15 · Close Finished Tabs &amp; Newest Jobs First</strong>
+    Close every browser tab immediately after finishing each job (even <code>needs-action</code> jobs). Always sort every portal by most recently posted first (Past 24h → 3 days → 7 days).
+  </div>
+</div>
+
+<!-- ==================== SECTION 6: 15-MINUTE FRIEND SETUP GUIDE ==================== -->
+<h2 class="page-break"><span class="sec-num">06</span> Complete Friend Setup Guide (15 Minutes)</h2>
+<p>
+  Follow these five steps in order. Once complete, you will have the exact same multi-platform setup running with your own profile, resume, and private data folder.
+</p>
+
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-title">Install Prerequisites &amp; Sign Into BrowserOS Neo Once</div>
+  </div>
+  <ul>
+    <li>Install <strong>Antigravity</strong> (or Claude Code) and <strong>Node.js</strong> (<code>node -v</code>) + <strong>Python 3</strong> (<code>python3 --version</code>).</li>
+    <li>Install <strong>BrowserOS Neo</strong> and verify its MCP server (<code>browseros-neo</code>) is connected in Antigravity.</li>
+    <li>Open BrowserOS Neo manually and sign into your <strong>personal Gmail</strong> plus the job portals you want to target (LinkedIn, Naukri, Cutshort, Wellfound, Foundit, YC Work at a Startup, Turing, Arc.dev, Hiringhood). Keep those sessions logged in.</li>
+  </ul>
+</div>
+
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-title">Clone the Kit &amp; Run the One-Command Installer</div>
+  </div>
+  <pre><code>git clone &lt;job-apply-kit-repo-url&gt; job-apply
+cd job-apply
+chmod +x setup.sh
+./setup.sh</code></pre>
+  <p style="margin-bottom:0">
+    <strong>What <code>setup.sh</code> does automatically:</strong> creates <code>my-data/</code> from templates (never overwriting existing files), writes <code>~/.config/job-apply/data-dir</code>, symlinks <code>engine/</code> into Antigravity &amp; Claude Code, builds <code>answers.bundle.js</code>, validates <code>seen.sh</code>, and runs the 78 unit tests.
+  </p>
+</div>
+
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div class="step-title">Add Your Resume &amp; Auto-Fill Your Profile With AI (5 Minutes)</div>
+  </div>
+  <p>Save your latest 1-page PDF resume at exactly <code>my-data/resume/Resume.pdf</code>. Then open Antigravity inside the <code>job-apply/</code> folder and paste this prompt:</p>
+  <div class="prompt-box">
+    <span class="prompt-label">Copy-Paste Onboarding Prompt for Antigravity</span>
+    Read <code>my-data/resume/Resume.pdf</code> and all starter files in <code>my-data/</code>. Interview me with 6 quick questions: (1) my current &amp; expected CTC + minimum pay floor, (2) notice period &amp; serving status, (3) preferred vs. disallowed cities, (4) target roles &amp; experience range, (5) skills I must answer 0 years for, and (6) 10th/12th marks &amp; CGPA. Then update <code>my-data/profile.json</code>, <code>my-data/profile.md</code>, <code>my-data/quick-answers.md</code>, and <code>my-data/writing-proofs.md</code> with my real facts and project stories. Finally run <code>node engine/scripts/build-answers.js &amp;&amp; node engine/scripts/test-answers.js</code> and confirm all 78 tests pass.
+  </div>
+</div>
+
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div class="step-title">Verify Your Setup Before the First Live Run</div>
+  </div>
+  <pre><code># 1. Rebuild browser bundle &amp; verify all 78 rules match YOUR profile.json
+node engine/scripts/build-answers.js
+node engine/scripts/test-answers.js
+
+# 2. Verify atomic dedupe script points to your my-data/state/seen.tsv
+bash engine/scripts/seen.sh check linkedin 999999999 "TestCo" "Backend Engineer"
+
+# 3. Verify your resume exists at the exact expected path
+ls -lh my-data/resume/Resume.pdf</code></pre>
+</div>
+
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-num">5</div>
+    <div class="step-title">Launch Your Multi-Platform Job Applying Run</div>
+  </div>
+  <p>Make sure BrowserOS Neo is open, then send this prompt to your parent Antigravity session:</p>
+  <div class="prompt-box">
+    <span class="prompt-label">Copy-Paste Daily Apply Prompt (Manager + Parallel Workers)</span>
+    Use the <code>job-apply</code> skill. Act as the parent manager and do NOT drive the browser directly. Spawn separate <code>flash</code> subagents — one per platform (LinkedIn Easy Apply + External Careers, Naukri, Cutshort [pending questionnaires first], Wellfound, Foundit, and LinkedIn/X Hiring Posts + Cold Email) — targeting up to 30 newest jobs per platform today. Strictly enforce all 15 Hard Rules (100% human-sounding writing, close finished tabs immediately, sort newest-first, verify site proof before logging). When all workers finish, audit every log with <code>python3 engine/scripts/stats.py --write</code> and report verified totals + any <code>needs-action.md</code> items.
+  </div>
+  <div class="callout callout-info" style="margin-bottom:0">
+    <span class="callout-title">Optional Automation Tip</span>
+    Use Antigravity's <code>/schedule</code> slash command to set up: (a) a nightly job-apply run, and (b) a 6-hourly Gmail + Cutshort Questionnaire monitor that alerts you whenever a recruiter replies, schedules an interview, or sends a coding assignment.
+  </div>
+</div>
+
+<!-- ==================== SECTION 7: OPERATIONS & TROUBLESHOOTING ==================== -->
+<h2 class="page-break"><span class="sec-num">07</span> Daily Operations, Maintenance &amp; Troubleshooting</h2>
+
+<h3>Routine Commands You'll Actually Use</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:44%">Command</th>
+      <th style="width:56%">When to Run It</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>python3 engine/scripts/stats.py --write</code></td>
+      <td>Anytime you want verified daily &amp; all-time application totals across all platforms.</td>
+    </tr>
+    <tr>
+      <td><code>python3 engine/scripts/stats.py --date 2026-12-20</code></td>
+      <td>Inspect one specific day's verified counts by platform.</td>
+    </tr>
+    <tr>
+      <td><code>node engine/scripts/build-answers.js &amp;&amp; node engine/scripts/test-answers.js</code></td>
+      <td>Right after editing CTC, notice period, cities, or skills in <code>my-data/profile.json</code>.</td>
+    </tr>
+    <tr>
+      <td><code>git pull &amp;&amp; ./setup.sh</code></td>
+      <td>Whenever engine playbooks or scripts improve — updates <code>engine/</code> cleanly without touching <code>my-data/</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Troubleshooting Quick Reference</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:26%">Symptom</th>
+      <th style="width:34%">Likely Cause</th>
+      <th style="width:40%">Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>BrowserOS Neo not connected</strong></td>
+      <td>BrowserOS Neo app is closed or MCP bridge isn't running on port 9010.</td>
+      <td>Launch BrowserOS Neo, confirm MCP is enabled, and re-run the session. Never fall back to unauthenticated headless browsers.</td>
+    </tr>
+    <tr>
+      <td><strong><code>test-answers.js</code> fails after editing <code>profile.json</code></strong></td>
+      <td>JSON syntax error or conflicting city/skill pattern in <code>my-data/profile.json</code>.</td>
+      <td>Read the exact <code>FAIL</code> line printed by <code>test-answers.js</code>, adjust <code>knownPattern</code> / <code>zeroPattern</code> / <code>preferredCities</code>, and re-run.</td>
+    </tr>
+    <tr>
+      <td><strong>Worker reports 0 applied on LinkedIn / Foundit</strong></td>
+      <td>Portal rate-limit, CAPTCHA, or logged-out session triggered Hard Rule 6.</td>
+      <td>Open that portal manually in BrowserOS Neo, confirm you're signed in and not rate-limited, wait until the next day before retrying.</td>
+    </tr>
+    <tr>
+      <td><strong>Updating to a new Resume PDF</strong></td>
+      <td>Portals keep cached older resumes attached in profiles and Easy Apply pickers.</td>
+      <td>Move old PDF to <code>my-data/resume/archive/</code>, save new file as <code>my-data/resume/Resume.pdf</code>, then tell Antigravity to sync your profiles across portals.</td>
+    </tr>
+    <tr>
+      <td><strong><code>needs-action.md</code> grows too long</strong></td>
+      <td>Resolved interview / pay-floor / OTP items accumulate over weeks.</td>
+      <td>Tick completed items <code>- [x]</code> and periodically move resolved entries into <code>my-data/archive/</code> so workers read it quickly.</td>
+    </tr>
+    <tr>
+      <td><strong>Want to double-check privacy before pushing</strong></td>
+      <td>Making sure no personal file is accidentally tracked by git.</td>
+      <td>Run <code>git status</code> and <code>git check-ignore -v my-data engine/scripts/answers.bundle.js</code> — both must appear as ignored.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-success">
+  <span class="callout-title">Golden Rule Before Sharing or Pushing Updates</span>
+  Never put your name, email, phone, company names, or local paths inside <code>engine/</code>. Keep 100% of personal identity inside <code>my-data/</code>. Run a quick grep across <code>engine/</code> before sharing any custom playbook improvements back to the group.
+</div>
+
+</body>
+</html>
