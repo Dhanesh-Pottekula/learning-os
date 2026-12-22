@@ -4,7 +4,7 @@
 **Status:** working
 
 ## Layout
-- `engine/` — 100% generic skill (`SKILL.md`, `logging.md`, `writing-guide.md`, `platforms/*.md`, `scripts/`, `templates/`). Zero personal data.
+- `engine/` — 100% generic skill (`SKILL.md`, `MODEL_STRATEGY.md`, `logging.md`, `writing-guide.md`, `platforms/*.md`, `scripts/`, `templates/`). Zero personal data.
 - `my-data/` — Private candidate data (`.gitignore`d, never commit or share): `profile.json`, `profile.md`, `quick-answers.md`, `writing-proofs.md`, `resume/Resume.pdf`, `state/`, `logs/YYYY-MM/`, `archive/`.
 - `setup.sh` — Idempotent installer that initializes `my-data/`, wires single-source symlinks for Antigravity & Claude Code, builds `engine/scripts/answers.bundle.js`, and runs tests.
 - `README.md` — 15-minute setup & friend onboarding guide.

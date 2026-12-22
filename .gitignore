@@ -1,9 +1,35 @@
+# OS & Editor noise
 .DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# Python / Node / Build artifacts
 __pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
+node_modules/
+*.log
+*.zip
+
+# Secrets & local agent configs
+.env
+.env.*
 .git.broken-stub/
+.codex/
+.claude/settings.local.json
 tools/bin/
 tools/gemini_relay.log
-.claude/settings.local.json
+
+# Private job-apply data (never commit or share)
 projects/job-apply/my-data/
 projects/job-apply/engine/scripts/answers.bundle.js

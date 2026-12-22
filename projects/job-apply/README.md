@@ -16,6 +16,7 @@ job-apply/
 ├── .gitignore              # Keeps my-data/ 100% private (never committed!)
 ├── engine/                 # SHAREABLE — zero personal data
 │   ├── SKILL.md            # 15 Hard Rules + workflow
+│   ├── MODEL_STRATEGY.md   # Exact models, effort levels & cost-saving rules
 │   ├── logging.md          # Standardized logs + site proof rules
 │   ├── writing-guide.md    # Anti-AI human-tone writing rules
 │   ├── platforms/          # 12 platform playbooks
@@ -72,9 +73,23 @@ node engine/scripts/test-answers.js    # verifies all answer rules & STOP guards
 bash engine/scripts/seen.sh check linkedin 123 "Acme" "Backend Engineer"
 ```
 
-### Step 5 — Start Applying!
-Tell Antigravity:
-> Use the `job-apply` skill. Act as the parent manager and spawn separate `flash` subagents (one per platform: LinkedIn, Naukri, Cutshort, Wellfound, Foundit, External Careers) to apply to up to 30 newest jobs each today. Follow all 15 Hard Rules (especially human-sounding notes, closing finished tabs immediately, sorting newest-first, and verifying site proof). Audit all logs at the end using `python3 engine/scripts/stats.py`.
+### Step 5 — Start Applying (Cost-Optimized Multi-Agent Setup)!
+Open a **Gemini 4 Neon (Low)** parent session and paste:
+> Use the `job-apply` skill and follow `engine/MODEL_STRATEGY.md`. Act as the parent manager and do NOT drive the browser directly. Spawn parallel platform subagents:
+> - **Gemini 4 Hydrogen (Low)** for Naukri, Foundit, Wellfound, Hiringhood, and Remote Boards
+> - **Gemini 4 Hydrogen (Medium)** for LinkedIn (Easy Apply + External Careers), Cutshort (clear pending questionnaires first), YC, and LinkedIn/X Hiring Posts + Cold Email
+>
+> Target up to 30 newest jobs per platform today. Follow all 15 Hard Rules (100% human-sounding notes, close finished tabs immediately, sort newest-first, verify site proof). Audit all logs at the end using `python3 engine/scripts/stats.py --write`.
+
+### Cost-Optimized Model Defaults (Full Details in `engine/MODEL_STRATEGY.md`)
+| Step | Exact Model + Effort Level | Why |
+|---|---|---|
+| Dedupe / Form Lookup / Stats | **Local Scripts (`seen.sh`, `answers.js`, `stats.py`)** | Free — zero LLM tokens |
+| 6-Hourly Gmail Triage | **Gemini 4 Hydrogen (Low)** + `gmail` CLI | ~10x fewer tokens than browser Gmail |
+| Simple Portals (Naukri, Foundit, Wellfound, Hiringhood, Remote) | **Gemini 4 Hydrogen (Low)** | Fast & cheap for single-modal/chatbot portals |
+| Complex Portals (LinkedIn + External ATS, Cutshort Qs, YC, Cold Email) | **Gemini 4 Hydrogen (Medium)** | Reliable multi-step ATS forms & human writing |
+| Parent Manager (Daily Batches) | **Gemini 4 Neon (Low)** *(or Orchestrator Neon)* | Only ~3–5 turns/batch; catches worker errors |
+| Resume Rewrites / Playbook Fixes / Coding Challenges | **Gemini 4 Neon (Medium)** | High-leverage tasks affecting shortlisting |
 
 ### Optional — Daily Stats & Scheduled Runs
 - Check verified counts anytime:

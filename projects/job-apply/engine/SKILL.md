@@ -54,6 +54,7 @@ ENGINE="$(dirname "$DATA")/engine"
 | `$ENGINE/platforms/<name>.md` | Always: the playbook for this session's platform (search, apply steps, proof, stop signals, traps). |
 | `$ENGINE/writing-guide.md` | Before any free-text answer, message, note, or cover letter. |
 | `$ENGINE/logging.md` | Before the first apply: log format, `seen.sh` commands, end-of-session report. |
+| `$ENGINE/MODEL_STRATEGY.md` | When spawning subagents or scheduling runs: exact model + effort levels per platform and token-saving rules. |
 | `$DATA/state/needs-action.md` | At the start (open items the candidate may have answered) and at the end (append new ones). |
 
 | Platform | Playbook | How applying works |
@@ -83,6 +84,14 @@ ENGINE="$(dirname "$DATA")/engine"
 8. **Log immediately:** append one row to today's log, then run `seen.sh applied` (or `skipped` / `needs` / `release`).
 9. **Close the tab immediately** (Hard Rule 14) and pace per the platform playbook. Stop immediately on any bot/rate-limit warning (Hard Rule 6).
 10. **Finish.** Close all opened tabs, write the `SUMMARY:` line in today's log, append new blockers to `$DATA/state/needs-action.md`, and report in the format defined in `logging.md`.
+
+## Model & Cost Optimization Defaults (See `MODEL_STRATEGY.md`)
+
+- **Parent Manager:** `Gemini 4 Neon (Low)` (orchestrates & audits logs with `stats.py`; never drives the browser directly).
+- **Simple Portal Workers & Gmail CLI Triage:** `Gemini 4 Hydrogen (Low)` (Naukri, Foundit, Wellfound, Hiringhood, Remote Boards, `gmail` CLI checks).
+- **Complex Portal & Writing Workers:** `Gemini 4 Hydrogen (Medium)` (LinkedIn Easy Apply + External ATS/Greenhouse, Cutshort Questionnaires, YC, Cold Email).
+- **High-Stakes Tasks (Resume / Playbook Fixes / Challenges):** `Gemini 4 Neon (Medium)`.
+- **Token hygiene:** Always read `$DATA/quick-answers.md` first (only open `profile.md` for edge cases), keep `$DATA/state/needs-action.md` trimmed, use `gmail` CLI before opening Gmail in BrowserOS, and close finished tabs immediately (Hard Rule 14).
 
 ## Quality & Pacing Standards
 
